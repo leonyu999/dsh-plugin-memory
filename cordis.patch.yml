@@ -1,0 +1,7 @@
+# 记忆插件：一行插件记录。dataDir 由 DSH home 下的 memory 目录提供，
+# 其余评分与运行参数在 index.js 内置默认值，可在此 config 中按需覆盖。
+- insert:
+    - id: memory
+      name: '@local/memory'
+      config:
+        dataDir: !!js dshHomePath('memory')

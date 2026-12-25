@@ -1,0 +1,42 @@
+{
+  "name": "@local/memory",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "DSH 记忆插件：沉淀价值观、原则、最佳实践与经验四类长期记忆；对话开始自动注入，会话中自动识别或手动登记；左侧面板管理；按记忆分（类别保留权重 × 修改时间/访问次数/用户反馈）倒序召回 top 50 并据此过期。",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  }
+}

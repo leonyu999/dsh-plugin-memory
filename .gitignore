@@ -1,0 +1,14 @@
+# 依赖
+node_modules/
+
+# 密钥 —— 严禁提交
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# 操作系统与构建产物
+.DS_Store
+*.tgz
+*.tar.gz

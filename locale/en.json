@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Memory",
+    "description": "Adds a Memory panel to the DSH sidebar that keeps four kinds of long-lived memory: values (35–40%), principles (30–35%), best practices (20%, with an explicit boundary) and experience (5–10%, situation/outcome/gap as a good case or pitfall); workflow logs are never recorded. The top 20 memories by score are injected when a conversation starts (not in subagent sessions); after each main-session turn the current model extracts new memories, which costs one extra model request per turn (disable with autoCapture), and thumbs up/down on a reply raises or lowers the score of the memories it produced. Agents can use the memory tool (remember/recall/update/forget/list). Score = kind retention weight × retention, where retention combines modification time, recall count and user feedback. Recall returns the top 50 by score; memories whose retention drops below the threshold after 7 days expire automatically unless pinned and can be restored under Expired. Data lives in memory/memories.json under the DSH home. Turning the plugin off stops injection, capture and the panel; saved memories are kept."
+  }
+}
