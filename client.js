@@ -334,10 +334,19 @@ window.__ModuleLoader__.load({
       .mem-btn-ghost { border-color: transparent; background: transparent; }
       .mem-btn-ghost:hover { background: var(--dsw-alias-interactive-bg-hover); }
       .mem-btn-icon { width: 30px; padding: 0; justify-content: center; }
+      .mem-pin { color: var(--dsw-alias-label-secondary); }
+      .mem-pin:hover { color: var(--dsw-alias-label-primary); }
+      .mem-pin-icon { transform-origin: 50% 50%; transition: transform .32s cubic-bezier(.34, 1.56, .64, 1); }
+      .mem-pin-icon path:last-child { fill: currentColor; fill-opacity: 0; transition: fill-opacity .2s ease; }
+      .mem-pin:hover .mem-pin-icon { transform: rotate(18deg); }
+      .mem-pin[aria-pressed="true"] { color: var(--dsw-alias-brand-primary); }
+      .mem-pin[aria-pressed="true"] .mem-pin-icon { transform: rotate(35deg); }
+      .mem-pin[aria-pressed="true"] .mem-pin-icon path:last-child { fill-opacity: .22; }
+      .mem-pin-mark { transform: rotate(35deg); }
       .mem-btn:focus-visible, .mem-chip:focus-visible, .mem-kind-opt:focus-visible, .mem-details summary:focus-visible, .mem-search input:focus-visible { outline: 2px solid var(--dsw-alias-brand-primary); outline-offset: 1px; }
       .mem-spin { animation: mem-spin 1s linear infinite; }
       @keyframes mem-spin { to { transform: rotate(360deg); } }
-      @media (prefers-reduced-motion: reduce) { .mem-spin { animation: none; } }
+      @media (prefers-reduced-motion: reduce) { .mem-spin { animation: none; } .mem-pin-icon, .mem-pin-icon path:last-child { transition: none; } }
       .mem-toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
       .mem-search { display: flex; align-items: center; gap: 8px; flex: 1 1 260px; min-width: 220px; height: 32px; padding: 0 10px; border-radius: 8px;
         border: 1px solid var(--dsw-alias-border-l2); background: var(--dsw-alias-bg-layer-1); color: var(--dsw-alias-label-tertiary); }
@@ -696,7 +705,7 @@ window.__ModuleLoader__.load({
         h('div', { key: 'head', className: 'mem-card-head' }, [
           h('span', { key: 'k', className: 'mem-badge' }, t(`kind.${item.kind}`)),
           isExp ? h('span', { key: 'tone', className: 'mem-badge mem-badge-tone', 'data-tone': item.tone || 'good' }, t(`tone.${item.tone || 'good'}`)) : null,
-          item.pinned ? h('span', { key: 'pin', className: 'mem-badge mem-badge-muted' }, [h(Icon, { d: ICONS.pin, size: 11, stroke: 2.2 }), t('pinned')]) : null,
+          item.pinned ? h('span', { key: 'pin', className: 'mem-badge mem-badge-muted' }, [h(Icon, { d: ICONS.pin, size: 11, stroke: 2.2, className: 'mem-pin-mark' }), t('pinned')]) : null,
           expired ? h('span', { key: 'exp', className: 'mem-badge mem-badge-muted' }, t('expired.badge')) : null,
           !expired && item.pendingUntil && item.pendingUntil > Date.now()
             ? h('span', { key: 'prob', className: 'mem-badge mem-badge-muted', title: t('probation.title') }, t('probation.badge'))
@@ -746,9 +755,9 @@ window.__ModuleLoader__.load({
                   h(Icon, { d: ICONS.restore }), t('action.restore'))
               : [
                   h('button', {
-                    key: 'p', type: 'button', className: 'mem-btn mem-btn-icon mem-btn-ghost', onClick: () => onTogglePin(item),
+                    key: 'p', type: 'button', className: 'mem-btn mem-btn-icon mem-btn-ghost mem-pin', onClick: () => onTogglePin(item),
                     title: item.pinned ? t('action.unpin') : t('action.pin'), 'aria-label': item.pinned ? t('action.unpin') : t('action.pin'), 'aria-pressed': item.pinned ? 'true' : 'false',
-                  }, h(Icon, { d: ICONS.pin, stroke: item.pinned ? 2.4 : 1.8 })),
+                  }, h(Icon, { d: ICONS.pin, stroke: item.pinned ? 2.4 : 1.8, className: 'mem-pin-icon' })),
                   h('button', { key: 'e', type: 'button', className: 'mem-btn mem-btn-icon mem-btn-ghost', onClick: () => onEdit(item), title: t('action.edit'), 'aria-label': t('action.edit') }, h(Icon, { d: ICONS.edit })),
                 ],
             h('button', { key: 'd', type: 'button', className: 'mem-btn mem-btn-icon mem-btn-ghost mem-btn-danger', onClick: () => onDelete(item), title: t('action.delete'), 'aria-label': t('action.delete') }, h(Icon, { d: ICONS.trash })),
